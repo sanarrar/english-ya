@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andrea · Emotional intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--card:#fffaf0;--ink:#18241f;--mute:#69675e;--line:#eadfc8;--tag:#fff1c7;--acc:#15443b;--gold:#e8a817;--red:#c8323c;--ok:#1d9a5b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,#34508f 0%,#7c6f9c 38%,#e28c5a 72%,#f3b04a 100%) fixed;color:var(--ink);font:16px/1.4 "Nunito Sans",system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:800;line-height:1.12;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;padding:12px 14px;max-width:760px;width:100%;margin:0 auto;color:#fff}
+.brand{flex:1;font:800 22px Outfit,sans-serif;text-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{color:var(--gold)}.brand span{font-weight:600;font-size:15px;border-left:2px solid var(--gold);padding-left:10px;margin-left:8px}
+.tb{min-height:42px;padding:6px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.18);color:#fff;font-weight:800;font-size:15px}
+.wrap{flex:1;padding:0 14px 16px;max-width:760px;width:100%;margin:0 auto}
+.card{background:var(--card);border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.3);padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.stat{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;color:var(--mute)}
+.bar{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.pill{align-self:flex-start;background:var(--acc);color:#fff;border-radius:999px;padding:5px 14px;font-weight:800;font-size:14px}
+.q{font-size:clamp(24px,6vw,32px);color:var(--acc)}
+.es{color:var(--mute);font-style:italic}
+.lbl{font-weight:800;font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--tag);border:2px solid var(--gold);border-radius:11px;padding:5px 12px;font-weight:800}
+.rec{background:#f6eedc;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.mic{width:84px;height:84px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(200,50,60,.35)}
+.mic svg{width:38px;height:38px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.mic.on{animation:pulse 1.2s infinite}
+.mic.on svg{display:none}.mic.on::after{content:"";width:28px;height:28px;border-radius:6px;background:#fff}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(200,50,60,.15)}}
+.time{font:800 22px Outfit,sans-serif}
+.hint{font-size:14px;color:var(--mute)}
+audio{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}
+.btn{min-height:46px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font-weight:800}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.wa{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.btn[hidden],.mic[hidden],[hidden]{display:none!important}
+details summary{cursor:pointer;font-weight:800;color:var(--acc);min-height:32px}
+.model{background:var(--tag);border-radius:14px;padding:10px 14px;font-weight:700;margin-top:6px}
+.nav{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.err{color:var(--red);font-weight:700;font-size:14px}
+.sheet{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(180deg,#34508f,#7c6f9c 40%,#e28c5a)}
+.sheet[hidden]{display:none}
+.panel{background:var(--card);border-radius:22px;width:min(560px,100%);max-height:100%;overflow:auto;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.panel h2{font-size:28px;color:var(--acc)}.panel p{color:var(--mute);margin:8px 0 14px}
+.list{display:grid;gap:10px}
+.list button{min-height:54px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:800;font-size:17px;text-align:left}
+.list button[aria-pressed=true]{border-color:var(--gold);background:var(--tag)}
+.how{background:var(--tag);border-radius:14px;padding:10px 14px;color:var(--ink)!important}
+.pop{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:rgba(10,15,30,.55)}
+.pop[hidden]{display:none}
+.pbox{background:var(--card);border-radius:22px;width:min(480px,100%);padding:22px 20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px;max-height:100%;overflow:auto}
+@media(min-width:600px){.pop{align-items:center}}
+.pbox .ico{width:64px;height:64px;border-radius:50%;background:var(--red);display:grid;place-items:center;align-self:center}
+.pbox .ico svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.pbox h2{font-size:24px;color:var(--acc);text-align:center}
+.pbox p{margin:0;color:var(--mute);text-align:center}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;background:#f6eedc;border-radius:12px;padding:9px 12px;font-size:15.5px}
+.steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.pbox .btn{width:100%}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">English <b>Ya!</b><span>Andrea · Emotional intelligence</span></div><button class="tb" id="openTopics">Topics</button></header>
+<main class="wrap">
+ <section class="card">
+  <div class="stat"><span id="num">1/12</span><div class="bar"><i id="prog"></i></div><span id="sent">0 recorded</span></div>
+  <span class="pill" id="topic">Topic</span>
+  <h1 class="q" id="q">Question</h1>
+  <div class="es" id="es"></div>
+  <div class="lbl">Use these structures in your answer:</div>
+  <div class="chips" id="targets"></div>
+  <div class="rec">
+   <button class="mic" id="mic" aria-label="Record"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button>
+   <div class="time" id="time">Tap to record</div>
+   <div class="hint" id="hint">Use present or past simple. Maximum 20 seconds.</div>
+   <audio id="player" controls hidden></audio>
+   <div class="row">
+    <button class="btn" id="again" hidden>Record again</button>
+    <button class="btn wa" id="send" hidden>Send to my teacher</button>
+    <button class="btn" id="save" hidden>Save audio</button>
+   </div>
+   <div class="err" id="err" hidden></div>
+  </div>
+  <details id="det"><summary>See a model answer</summary><div class="model" id="model"></div></details>
+  <div class="nav"><button class="btn" id="prev">← Back</button><button class="btn pri" id="next">Next question →</button></div>
+  <button class="btn wa" id="sendAll" hidden>Send all my answers</button>
+ </section>
+</main>
+<div class="sheet" id="topics"><div class="panel">
+ <h2>Hi, Andrea! Let's talk about emotional intelligence</h2>
+ <p>Watch <a href="https://www.youtube.com/watch?v=Y7m9eNoB3NU" target="_blank" rel="noopener">Daniel Goleman's video</a>. Then read each question, think, and answer out loud in English. Use only the <b>present simple</b> or the <b>past simple</b>. Each answer is <b>20 seconds</b>: the recording stops by itself.</p>
+ <p class="how"><b>How it works:</b> toca el micrófono rojo, responde y toca otra vez para parar. Escucha tu respuesta y, si te gusta, toca <b>Send to my teacher</b> y elige el chat de tu profe en WhatsApp. La primera vez el celular te pide permiso para usar el micrófono: toca <b>Permitir</b>.</p>
+ <div class="list" id="themes"></div>
+</div></div>
+<div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popT"><div class="pbox">
+ <div class="ico"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></div>
+ <h2 id="popT"></h2><p id="popP"></p>
+ <ol class="steps" id="popS"></ol>
+ <button class="btn pri" id="popGo"></button>
+ <button class="btn" id="popNo">Ahora no</button>
+</div></div>
+<script>
+{
+const Q=[
+["g","Goleman talks about self-awareness. What is one thing you know about yourself today that you didn't know before?","Goleman habla del autoconocimiento. ¿Qué sabes hoy de ti que antes no sabías?",["today I know","before, I didn't","because"],"Today I know that I am strong. Before, I didn't believe that, because I always compared myself with other girls."],
+["g","Tell me about a difficult moment that helped you grow.","Cuéntame de un momento difícil que te ayudó a crecer.",["it was","I felt","I learned"],"It was a very hard year for me. I felt lost, but I learned to ask for help and to trust my own voice."],
+["g","What do you do when you feel insecure or full of doubts?","¿Qué haces cuando te sientes insegura o llena de dudas?",["when I feel","I remember","I don't"],"When I feel insecure, I remember why I started. I write my goals, and I don't listen to negative comments."],
+["g","Tell me about a time when you controlled your emotions and you felt proud.","Cuéntame de una vez en que controlaste tus emociones y te sentiste orgullosa.",["one day","I wanted to","but I"],"One day someone criticized me in public. I wanted to answer badly, but I took a deep breath and I answered with respect."],
+["g","Which of Goleman's four skills is your strongest? Which one do you need to grow?","¿Cuál de las cuatro habilidades de Goleman es tu fuerte? ¿Cuál necesitas desarrollar?",["my strongest","I need to","because"],"My strongest skill is empathy, because I like to listen. I need to grow in self-management, because I get nervous."],
+["g","What habit helps you grow as a person every day?","¿Qué hábito te ayuda a crecer como persona cada día?",["every day","I","it helps me"],"Every day I read for twenty minutes and I write in my journal. It helps me understand my emotions."],
+["c","How do you connect with people when you are on stage?","¿Cómo conectas con la gente cuando estás en el escenario?",["I look","I smile","I want them to"],"I look at the people in the eyes and I smile. I speak slowly, because I want them to feel my message."],
+["c","What did you feel the first time you spoke in front of an audience?","¿Qué sentiste la primera vez que hablaste frente a un público?",["the first time","I felt","then"],"The first time I spoke in front of an audience, I felt very nervous. Then I saw a person smile, and I felt calm."],
+["c","Goleman says empathy means understanding what others feel. How do you show empathy to the audience?","Goleman dice que la empatía es entender lo que otros sienten. ¿Cómo le muestras empatía al público?",["I show","I listen","I understand"],"I show empathy when I tell real stories. I understand that many women have doubts too, so I speak from my heart."],
+["c","Tell me about a person who listened to your story and connected with you.","Cuéntame de una persona que escuchó tu historia y conectó contigo.",["she listened","he listened","she told me"],"After an event, a young girl listened to my story. She told me that she felt the same. We hugged, and I felt very happy."],
+["c","What message do you want the audience to remember about you?","¿Qué mensaje quieres que el público recuerde de ti?",["I want","my message is","because"],"My message is simple: our limits don't define us. I want women to believe in their dreams, because I believe in mine."],
+["c","Why is emotional intelligence important for a woman who wants to inspire others?","¿Por qué la inteligencia emocional es importante para una mujer que quiere inspirar a otros?",["I think","it is important","because"],"I think it is important because people follow you when you are calm and real. You can't inspire others if you don't understand yourself."]
+];
+const T={all:"All topics",g:"Personal growth",c:"Connecting with the audience"};
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let theme='all',deck=[],i=0,rec=null,chunks=[],tick=null,stream=null;
+const clips={}; // question number -> {blob,url,ext}
+const MAX=20;
+const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),isAnd=/Android/.test(ua),inApp=/WhatsApp|FBAN|FBAV|Instagram/.test(ua);
+const HELP=isIOS?["Cierra esta página.","Abre la app <b>Ajustes</b> del iPhone y entra a <b>Safari</b>.","Baja hasta <b>Micrófono</b> y elige <b>Preguntar</b> o <b>Permitir</b>.","Vuelve a abrir el enlace y toca el micrófono rojo."]
+ :isAnd?["Toca el <b>candado</b> o el ícono de ajustes junto a la dirección de la página, arriba.","Entra a <b>Permisos</b> y activa <b>Micrófono</b>.","Si no aparece: abre <b>Ajustes</b> del celular, luego <b>Apps</b>, <b>Chrome</b>, <b>Permisos</b>, <b>Micrófono</b> y elige <b>Permitir</b>.","Vuelve a la página y toca el micrófono rojo."]
+ :["Haz clic en el <b>candado</b> junto a la dirección de la página, arriba.","Activa <b>Micrófono</b>.","Recarga la página y haz clic en el micrófono rojo."];
+let micOK=false,popGo=null;
+function pop(t,p,steps,go,fn){$('popT').textContent=t;$('popP').innerHTML=p;$('popS').innerHTML=(steps||[]).map(x=>`<li><span>${x}</span></li>`).join('');$('popS').hidden=!steps;
+ $('popGo').textContent=go;popGo=fn;$('pop').hidden=false;$('popGo').focus()}
+$('popGo').onclick=()=>{$('pop').hidden=true;popGo&&popGo()};
+$('popNo').onclick=()=>{$('pop').hidden=true};
+function askMic(){
+ if(inApp)return pop('Abre el enlace en tu navegador','Dentro de WhatsApp el micrófono no funciona.',["Toca los <b>tres puntos</b> o el ícono de compartir, arriba o abajo.","Elige <b>Abrir en Chrome</b> o <b>Abrir en Safari</b>.","Ahí toca el micrófono rojo."],'Entendido',null);
+ pop('Vamos a usar tu micrófono','Así puedes grabar tus respuestas y enviárselas a tu profe. Ahora el celular te va a preguntar: toca <b>Permitir</b>.',null,'Permitir micrófono',startRec);
+}
+function denied(){pop('El micrófono está bloqueado','Sigue estos pasos para activarlo. Solo lo haces una vez.',HELP,'Ya lo activé, intentar de nuevo',startRec)}
+
+const fmt=s=>`0:${String(s).padStart(2,'0')} / 0:20`;
+$('themes').innerHTML=Object.entries(T).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===theme}">${esc(v)}</button>`).join('');
+$('themes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;theme=b.dataset.k;
+ for(const x of $('themes').children)x.setAttribute('aria-pressed',x===b);$('topics').hidden=true;deck=theme==='all'?Q:Q.filter(q=>q[0]===theme);i=0;load()});
+$('openTopics').onclick=()=>{stopRec();$('topics').hidden=false};
+const qn=()=>Q.indexOf(deck[i])+1;
+function load(){
+ const q=deck[i],n=qn();
+ $('topic').textContent=`Question ${n} · ${T[q[0]]}`;$('q').textContent=q[1];$('es').textContent=q[2];
+ $('targets').innerHTML=q[3].map(t=>`<span class="chip">${esc(t)}</span>`).join('');
+ $('model').textContent=q[4];$('det').open=false;$('err').hidden=true;
+ $('num').textContent=`${i+1}/${deck.length}`;$('prog').style.width=((i+1)/deck.length*100)+'%';
+ $('prev').disabled=i===0;$('next').textContent=i===deck.length-1?'Finish ✓':'Next question →';
+ show();
+}
+function show(){
+ const c=clips[qn()];
+ $('player').hidden=!c;$('again').hidden=!c;$('send').hidden=!c;$('save').hidden=!c;$('mic').hidden=!!c;
+ if(c){$('player').src=c.url;$('time').textContent='Your answer';$('hint').textContent='Listen. If you like it, send it to your teacher.'}
+ else{$('player').removeAttribute('src');$('time').textContent='Tap to record';$('hint').textContent='Use present or past simple. Maximum 20 seconds.'}
+ const k=Object.keys(clips).length;$('sent').textContent=k+' recorded';$('sendAll').hidden=k<2||!canShareFiles();
+}
+function pickType(){for(const t of['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'])if(window.MediaRecorder&&MediaRecorder.isTypeSupported(t))return t;return ''}
+async function startRec(){
+ $('err').hidden=true;
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){return inApp?askMic():fail('Este navegador no puede grabar. Abre el enlace en Chrome o Safari.')}
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:true});micOK=true}catch(e){return e.name==='NotAllowedError'||e.name==='SecurityError'?denied():fail('No encontramos un micrófono. Revisa que no lo esté usando otra app.')}
+ const type=pickType();chunks=[];
+ rec=new MediaRecorder(stream,type?{mimeType:type}:undefined);
+ const n=qn();
+ rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const mt=rec.mimeType||type||'audio/webm';
+  const blob=new Blob(chunks,{type:mt.split(';')[0]});const ext=/mp4/.test(mt)?'m4a':/ogg/.test(mt)?'ogg':'webm';
+  if(clips[n])URL.revokeObjectURL(clips[n].url);clips[n]={blob,url:URL.createObjectURL(blob),ext};rec=null;$('mic').classList.remove('on');$('mic').setAttribute('aria-label','Record');if(qn()===n)show()};
+ rec.start();$('mic').classList.add('on');$('mic').setAttribute('aria-label','Stop');
+ let s=0;$('time').textContent=fmt(0);$('hint').textContent='Recording… tap the red button to stop.';
+ tick=setInterval(()=>{s++;$('time').textContent=fmt(s);if(s>=MAX)stopRec()},1000);
+}
+function stopRec(){clearInterval(tick);if(rec&&rec.state!=='inactive')rec.stop()}
+function fail(m){$('err').textContent=m;$('err').hidden=false}
+$('mic').onclick=()=>rec?stopRec():micOK?startRec():askMic();
+$('again').onclick=()=>{const n=qn();URL.revokeObjectURL(clips[n].url);delete clips[n];show();startRec()};
+const fileOf=n=>new File([clips[n].blob],`Andrea - Question ${n}.${clips[n].ext}`,{type:clips[n].blob.type});
+function canShareFiles(){try{return !!navigator.canShare&&navigator.canShare({files:[new File([''],'a.m4a',{type:'audio/mp4'})]})}catch(e){return false}}
+async function share(files,text){
+ if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,text})}catch(e){if(e.name!=='AbortError')fail('No se pudo compartir. Usa "Save audio" y envíalo por WhatsApp.')}}
+ else{fail('Este navegador no puede compartir audios. Usa "Save audio" y envíalo por WhatsApp.');$('save').hidden=false}
+}
+$('send').onclick=()=>{const n=qn();share([fileOf(n)],`Question ${n}: ${Q[n-1][1]}`)};
+$('sendAll').onclick=()=>{const ns=Object.keys(clips).map(Number).sort((a,b)=>a-b);share(ns.map(fileOf),'My answers: questions '+ns.join(', '))};
+$('save').onclick=()=>{const n=qn(),a=document.createElement('a');a.href=clips[n].url;a.download=fileOf(n).name;document.body.append(a);a.click();a.remove()};
+$('prev').onclick=()=>{stopRec();if(i>0){i--;load()}};
+$('next').onclick=()=>{stopRec();if(i<deck.length-1){i++;load()}else{$('topics').hidden=false}};
+deck=Q;load();
+}
+</script>
+</body>
+</html>
