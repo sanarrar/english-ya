@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Ya! · Emotional intelligence test</title>
+<style>
+:root{--t:#1d5f63;--t2:#2a7b7e;--g:#e3a72a;--bg:#f4f1ea;--card:#fff;--mute:#5b6764;--soft:#e2f1ef;--sand:#fbefcd}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;color:#15302e;background:linear-gradient(#f4f1ea,#e9eef0 60%,#f6dcb0);display:flex;flex-direction:column;min-height:100dvh}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:760px;width:100%;margin:0 auto}
+.logo{font-weight:800;font-size:24px;color:var(--t)}
+.logo b{background:var(--t);color:#fff;border-radius:10px 10px 10px 3px;padding:0 7px;margin-left:3px}
+.sub{font-weight:700;color:var(--t2);font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.wrap{flex:1;padding:0 14px 14px;max-width:760px;width:100%;margin:0 auto;display:flex}
+.card{background:var(--card);border-radius:22px;box-shadow:0 14px 36px rgba(20,60,60,.18);padding:18px;display:flex;flex-direction:column;gap:12px;width:100%}
+h1{font-size:clamp(22px,5.4vw,30px);color:var(--t);line-height:1.2}
+h2{font-size:18px;color:var(--t)}
+p{line-height:1.45}
+.mute{color:var(--mute)}
+.pill{align-self:flex-start;background:var(--soft);color:var(--t);font-weight:800;font-size:13px;border-radius:20px;padding:4px 12px}
+.bar{height:8px;background:#e6e1d6;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);transition:width .3s}
+.stat{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mute)}
+.opts{display:grid;gap:9px}
+.opt{text-align:left;font:inherit;font-size:16.5px;line-height:1.35;background:#f7f4ec;border:2px solid transparent;border-radius:14px;padding:11px 14px;cursor:pointer;color:inherit}
+.opt:hover{border-color:#cfe5e2}
+.opt[aria-pressed=true]{border-color:var(--t2);background:var(--soft)}
+.opt b{color:var(--t)}
+.talk{background:var(--sand);border-radius:14px;padding:11px 14px}
+.talk h2{font-size:15px;color:#8a5a00;margin-bottom:4px;letter-spacing:.5px}
+.talk p{font-size:16px}
+.nav{display:flex;gap:10px;margin-top:auto}
+.btn{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:14px;padding:12px 16px;cursor:pointer;background:#ece7dc;color:#15302e;flex:1}
+.btn.pri{background:var(--t);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.four div{background:var(--soft);border-radius:12px;padding:8px 10px;font-size:14.5px;line-height:1.3}
+.four b{display:block;color:var(--t);font-size:15.5px}
+.res{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:130px 1fr 44px;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.row .bar{height:14px}
+.row .bar i{background:var(--t2)}
+.row.best .bar i{background:var(--g)}
+ul.q{list-style:none;display:grid;gap:7px}
+ul.q li{background:#f7f4ec;border-radius:12px;padding:8px 12px;font-size:15.5px;line-height:1.35}
+ul.q li b{color:var(--t)}
+[hidden]{display:none!important}
+@media(max-width:420px){.row{grid-template-columns:105px 1fr 38px;font-size:13.5px}.opt{font-size:15.5px;padding:9px 12px}}
+</style></head>
+<body>
+<header class="top"><div class="logo">English<b>Ya!</b></div><div class="sub">Emotional intelligence test</div></header>
+<main class="wrap">
+
+<section class="card" id="intro">
+ <span class="pill">Daniel Goleman</span>
+ <h1>How emotionally intelligent are you?</h1>
+ <p>Daniel Goleman says emotional intelligence is how we handle <b>ourselves</b> and our <b>relationships</b>. It has four skills:</p>
+ <div class="four">
+  <div><b>Self-awareness</b>I know what I feel and why.</div>
+  <div><b>Self-management</b>I control my emotions.</div>
+  <div><b>Empathy</b>I understand what others feel.</div>
+  <div><b>Social skills</b>I connect and work well with people.</div>
+ </div>
+ <p class="mute">Read each situation and choose the answer that is true for you, not the "perfect" answer. After each one, <b>tell your teacher why</b>.</p>
+ <div class="nav"><button class="btn pri" id="start">Start the test →</button></div>
+</section>
+
+<section class="card" id="quiz" hidden>
+ <div class="stat"><span id="num"></span><span id="dom"></span></div>
+ <div class="bar"><i id="prog"></i></div>
+ <h1 id="sit"></h1>
+ <div class="opts" id="opts"></div>
+ <div class="talk" id="talk" hidden><h2>TALK ABOUT IT</h2><p id="talkq"></p></div>
+ <div class="nav"><button class="btn" id="back">← Back</button><button class="btn pri" id="next" disabled>Next →</button></div>
+</section>
+
+<section class="card" id="result" hidden>
+ <span class="pill">Your results</span>
+ <h1 id="rtitle"></h1>
+ <div class="res" id="bars"></div>
+ <p id="rtext"></p>
+ <h2>Talk with your teacher</h2>
+ <ul class="q" id="rq"></ul>
+ <div class="nav"><button class="btn" id="review">← See my answers</button><button class="btn pri" id="again">Take it again</button></div>
+</section>
+
+</main>
+<script>
+{
+const D={a:"Self-awareness",m:"Self-management",e:"Empathy",s:"Social skills"};
+// [domain, situation, [options best→worst], talk question]
+const Q=[
+["a","You feel bad all day, but you don't know why. What do you do?",["I stop, I think, and I find the reason.","I talk with a friend, and maybe I understand later.","I ignore it. Tomorrow is another day."],"When was the last time you felt bad and didn't know why? What happened?"],
+["a","A friend says: \"You look stressed.\" How do you react?",["I agree. I already know I am stressed and why.","I am surprised. I didn't notice it.","I get angry. I am not stressed!"],"How does your body tell you that you are stressed?"],
+["a","Someone asks you: \"What are your strengths and weaknesses?\"",["I answer easily. I know them well.","I know my strengths, but my weaknesses are difficult to say.","I don't know what to say."],"Tell your teacher one strength and one weakness. Give an example of each."],
+["m","Five minutes before you go on stage, you feel very nervous. What do you do?",["I breathe, I remember my message, and I go.","I feel nervous, but I go anyway.","I panic. I want to leave."],"What do you do before an important moment? Describe your routine."],
+["m","Someone writes a mean comment about you on social media.",["I read it, I breathe, and I don't answer with anger.","I feel bad all day, but I don't answer.","I answer immediately. I want to defend myself."],"Did you ever receive a bad comment? What did you do? What did you learn?"],
+["m","Your plan fails. Everything goes wrong.",["I take a moment, and then I make a new plan.","I feel sad for some days, and then I continue.","I give up. It is not for me."],"Tell your teacher about a plan that failed. What did you do after that?"],
+["e","A friend smiles, but her eyes look sad.",["I notice it, and I ask her: \"Are you OK?\"","I notice it, but I don't say anything.","I don't notice it. She is smiling!"],"How do you know when someone is sad? What signs do you see?"],
+["e","A person in your group always arrives late.",["I ask why. Maybe there is a problem.","I feel annoyed, but I say nothing.","I tell everybody that this person is irresponsible."],"Is it easy or difficult for you to understand people who are different from you? Why?"],
+["e","A woman tells you a sad story about her life.",["I listen, I don't interrupt, and I try to feel what she feels.","I listen, but I give advice quickly.","I change the topic. Sad stories make me uncomfortable."],"Goleman says women usually score higher in empathy. Do you agree? Why?"],
+["s","You are in a room full of people you don't know.",["I introduce myself and start conversations.","I wait until someone talks to me.","I stay with my phone."],"How do you start a conversation with a stranger? Show your teacher."],
+["s","You have a conflict with a person on your team.",["I talk with the person privately and we find a solution.","I wait. Maybe the problem goes away.","I tell other people about the problem."],"Tell your teacher about a conflict that you solved. What did you say?"],
+["s","The judges ask you a difficult question.",["I stay calm, I connect with them, and I answer with honesty.","I answer, but I feel very nervous.","I freeze and I say anything."],"What is the most difficult question someone asked you? How did you answer?"]
+];
+const $=id=>document.getElementById(id);
+let i=0;const ans=Array(Q.length).fill(null);
+function show(id){for(const s of['intro','quiz','result'])$(s).hidden=s!==id}
+function load(){
+ const [d,s,o,t]=Q[i];
+ $('num').textContent=`Situation ${i+1} of ${Q.length}`;$('dom').textContent=D[d];
+ $('prog').style.width=((i+1)/Q.length*100)+'%';$('sit').textContent=s;
+ // shuffle display order deterministically per question
+ const order=[[0,1,2],[1,0,2],[2,0,1],[0,2,1],[1,2,0],[2,1,0]][i%6];
+ $('opts').innerHTML=order.map((k,n)=>`<button class="opt" data-k="${k}" aria-pressed="${ans[i]===k}"><b>${'ABC'[n]}.</b> ${o[k]}</button>`).join('');
+ $('talkq').textContent=t;$('talk').hidden=ans[i]===null;
+ $('next').disabled=ans[i]===null;$('back').disabled=i===0;
+ $('next').textContent=i===Q.length-1?'See my results →':'Next →';
+}
+$('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;ans[i]=+b.dataset.k;
+ for(const x of $('opts').children)x.setAttribute('aria-pressed',x===b);$('talk').hidden=false;$('next').disabled=false};
+$('start').onclick=()=>{i=0;show('quiz');load()};
+$('back').onclick=()=>{if(i>0){i--;load()}};
+$('next').onclick=()=>{if(i<Q.length-1){i++;load()}else results()};
+$('review').onclick=()=>{i=0;show('quiz');load()};
+$('again').onclick=()=>{ans.fill(null);show('intro')};
+const TIPS={
+ a:["You know your emotions well.","Tell your teacher about a moment when you understood your emotions and made a good decision."],
+ m:["You control your emotions under pressure.","Tell your teacher about a time you stayed calm when it was difficult."],
+ e:["You understand what other people feel.","Tell your teacher about a time you helped someone because you understood their feelings."],
+ s:["You connect easily with people.","Tell your teacher how you connect with an audience or with a group."]};
+const GROW={a:"knowing your emotions",m:"controlling your emotions",e:"understanding others",s:"connecting with people"};
+function results(){
+ const sc={a:0,m:0,e:0,s:0};Q.forEach((q,n)=>sc[q[0]]+=2-ans[n]);
+ const ks=Object.keys(sc).sort((x,y)=>sc[y]-sc[x]);const best=ks[0],low=ks[3];
+ $('bars').innerHTML=Object.keys(D).map(k=>`<div class="row${k===best?' best':''}"><span>${D[k]}</span><div class="bar"><i style="width:${sc[k]/6*100}%"></i></div><span>${sc[k]}/6</span></div>`).join('');
+ const tot=Object.values(sc).reduce((a,b)=>a+b,0);
+ $('rtitle').textContent=`Your strongest skill: ${D[best]}`;
+ $('rtext').innerHTML=`${TIPS[best][0]} Your total is <b>${tot}/24</b>. Goleman says these skills are not fixed: we can learn them with practice. Your area to grow is <b>${GROW[low]}</b>.`;
+ $('rq').innerHTML=[
+  `<b>Your strength:</b> ${TIPS[best][1]}`,
+  `<b>Your area to grow:</b> Why is ${GROW[low]} difficult for you? What can you do this month to improve?`,
+  `<b>Do you agree?</b> Are these results true for you? Which answer surprised you?`,
+  `<b>Goleman:</b> He says schools should teach these skills. What did you learn about emotions at school or at home?`,
+  `<b>Your mission:</b> Which of the four skills do you need most to inspire other women? Why?`
+ ].map(x=>`<li>${x}</li>`).join('');
+ show('result');
+}
+}
+</script>
+</body></html>
